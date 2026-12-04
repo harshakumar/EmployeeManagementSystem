@@ -42,16 +42,15 @@ public class EmployeeController {
     // GET /api/employees/{id}
     @GetMapping("/{id}")
     public ResponseEntity<EmployeeResponse> getById(
-            @PathVariable Long id,
-            @Valid @RequestBody EmployeeRequest request
+            @PathVariable("id") Long id
     ){
-        return ResponseEntity.ok(service.update(id, request));
+        return ResponseEntity.ok(service.getById(id));
     }
 
     // PUT /api/employees/{id}
     @PutMapping("/{id}")
     public ResponseEntity<EmployeeResponse> update(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @Valid @RequestBody EmployeeRequest request
     ) {
         return ResponseEntity.ok(service.update(id, request));
@@ -60,7 +59,7 @@ public class EmployeeController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(
-            @PathVariable Long id
+            @PathVariable("id") Long id
     ){
         service.delete(id);
 
