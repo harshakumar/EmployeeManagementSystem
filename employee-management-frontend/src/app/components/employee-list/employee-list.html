@@ -1,0 +1,195 @@
+
+<section class="page-heading">
+
+  <div>
+    <h1>Employees</h1>
+    <p>Manage your organization's workforce.</p>
+  </div>
+
+  <a routerLink="/employees/new" class="btn btn-primary">
+    + Add Employee
+  </a>
+
+</section>
+
+<section class="stats-grid">
+
+  <article class="stat-card">
+    <p>Total Employees</p>
+    <h2>{{ totalEmployees() }}</h2>
+  </article>
+
+  <article class="stat-card">
+    <p>Departments</p>
+    <h2>{{ totalDepartments() }}</h2>
+  </article>
+
+  <article class="stat-card">
+    <p>Job Titles</p>
+    <h2>{{ totalJobTitles() }}</h2>
+  </article>
+
+</section>
+
+@if (success()) {
+  <div class="alert alert-success" role="status">
+    {{ success() }}
+  </div>
+}
+
+@if (error()) {
+  <div class="alert alert-error" role="alert">
+    {{ error() }}
+  </div>
+}
+
+<section class="card">
+
+  <div class="table-toolbar">
+
+    <input
+      type="search"
+      placeholder="Search employees..."
+      aria-label="Search employees"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event)"
+    />
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="loadEmployees()"
+      [disabled]="loading() || deleting() !== null">
+      Refresh
+    </button>
+
+  </div>
+
+  @if (loading()) {
+
+    <div class="empty-state">
+      Loading employees...
+    </div>
+
+  } @else if (filteredEmployees().length === 0) {
+
+    <div class="empty-state">
+
+      @if (error()) {
+        Unable to display employees.
+      } @else {
+        No employees found.
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Employee</th>
+            <th>Department</th>
+            <th>Job Title</th>
+            <th>Joining Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (
+            employee of filteredEmployees();
+            track employee.id
+          ) {
+
+            <tr>
+
+              <td>{{ employee.id }}</td>
+
+              <td>
+                <div class="employee-info">
+
+                  <div class="avatar">
+                    {{ employee.firstName.charAt(0) }}
+                    {{ employee.lastName.charAt(0) }}
+                  </div>
+
+                  <div>
+                    <strong>
+                      {{ employee.firstName }}
+                      {{ employee.lastName }}
+                    </strong>
+
+                    <span class="employee-email">
+                      {{ employee.email }}
+                    </span>
+                  </div>
+
+                </div>
+              </td>
+
+              <td>{{ employee.department }}</td>
+
+              <td>{{ employee.jobTitle }}</td>
+
+              <td>{{ employee.joiningDate }}</td>
+
+              <td>
+
+                <div class="actions">
+
+                  <a
+                    class="btn btn-secondary btn-small"
+                    [routerLink]="[
+                      '/employees', employee.id
+                    ]">
+                    View
+                  </a>
+
+                  <a
+                    class="btn btn-primary btn-small"
+                    [routerLink]="[
+                      '/employees', employee.id, 'edit'
+                    ]">
+                    Edit
+                  </a>
+
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-small"
+                    [disabled]="deleting() !== null"
+                    (click)="deleteEmployee(employee)">
+
+                    {{ deleting() === employee.id
+                      ? 'Deleting...'
+                      : 'Delete' }}
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p class="table-footer">
+      Showing {{ filteredEmployees().length }}
+      of {{ totalEmployees() }} employees
+    </p>
+
+  }
+
+</section>

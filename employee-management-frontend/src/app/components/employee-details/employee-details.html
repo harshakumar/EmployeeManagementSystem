@@ -1,0 +1,114 @@
+
+<section class="page-heading">
+
+  <div>
+    <h1>Employee Details</h1>
+    <p>View employee information.</p>
+  </div>
+
+  <a routerLink="/employees" class="btn btn-secondary">
+    Back to Employees
+  </a>
+
+</section>
+
+@if (loading()) {
+
+  <div class="card empty-state">
+    Loading employee details...
+  </div>
+
+}
+
+@if (error()) {
+
+  <div class="alert alert-error" role="alert">
+    {{ error() }}
+  </div>
+
+}
+
+@if (employee(); as emp) {
+
+  <section class="card details-card">
+
+    <div class="profile-header">
+
+      <div class="profile-avatar">
+        {{ emp.firstName.charAt(0) }}
+        {{ emp.lastName.charAt(0) }}
+      </div>
+
+      <div>
+
+        <h2>
+          {{ emp.firstName }} {{ emp.lastName }}
+        </h2>
+
+        <p>{{ emp.jobTitle }}</p>
+
+      </div>
+
+    </div>
+
+    <div class="details-grid">
+
+      <div class="detail-item">
+        <span>Employee ID</span>
+        <strong>{{ emp.id }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>First Name</span>
+        <strong>{{ emp.firstName }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Last Name</span>
+        <strong>{{ emp.lastName }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Email Address</span>
+        <strong>{{ emp.email }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Phone Number</span>
+        <strong>{{ emp.phone }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Department</span>
+        <strong>{{ emp.department }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Job Title</span>
+        <strong>{{ emp.jobTitle }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Joining Date</span>
+        <strong>{{ emp.joiningDate }}</strong>
+      </div>
+
+    </div>
+
+    <div class="details-actions">
+
+      <a
+        [routerLink]="[
+          '/employees', emp.id, 'edit'
+        ]"
+        class="btn btn-primary">
+
+        Edit Employee
+
+      </a>
+
+    </div>
+
+  </section>
+
+}

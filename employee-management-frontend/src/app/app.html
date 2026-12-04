@@ -1,0 +1,58 @@
+
+<header class="navbar">
+
+  <div class="nav-container">
+
+    <a routerLink="/employees" class="brand">
+
+      <span class="brand-logo">EMS</span>
+
+      <span class="brand-name">
+        Employee Management System
+      </span>
+
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+      <a
+        routerLink="/employees"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+
+        Employees
+
+      </a>
+
+      <a
+        routerLink="/employees/new"
+        routerLinkActive="active">
+
+        Add Employee
+
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<main class="main-container">
+
+  <router-outlet></router-outlet>
+
+</main>
+
+<footer class="footer">
+
+  <p>
+    &copy; {{ currentYear }}
+    Employee Management System
+  </p>
+
+  <p>
+    Angular 22 &bull; Spring Boot &bull; MySQL
+  </p>
+
+</footer>
